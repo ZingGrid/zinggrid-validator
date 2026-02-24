@@ -1,0 +1,29 @@
+{
+  "name": "zinggrid-validator",
+  "version": "1.0.0",
+  "description": "A validator for ZingGrid HTML files",
+  "main": "index.js",
+  "scripts": {
+    "validate": "node validator.mjs",
+    "validate:debug": "ZG_METADATA_MODE=debug node validator.mjs",
+    "test": "node --test",
+    "test:debug": "cross-env ZG_METADATA_MODE=debug node --test"
+  },
+  "keywords": [
+    "zinggrid",
+    "validator",
+    "html",
+    "custom-elements"
+  ],
+  "author": "ZingSoft",
+  "dependencies": {
+    "htmlparser2": "^10.1.0",
+    "zinggrid-cem": "^1.0.0",
+    "zinggrid-metadata": "^1.0.1"
+  },
+  "devDependencies": {
+    "cross-env": "^10.1.0",
+    "execa": "^9.6.1"
+  },
+  "type": "module"
+}
