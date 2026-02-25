@@ -19,7 +19,7 @@
   "dependencies": {
     "htmlparser2": "^10.1.0",
     "zinggrid-cem": "^1.0.0",
-    "zinggrid-metadata": "^1.0.1"
+    "zinggrid-metadata": "^1.0.2"
   },
   "devDependencies": {
     "cross-env": "^10.1.0",
