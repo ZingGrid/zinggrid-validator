@@ -26,6 +26,7 @@
  * ATTRIBUTE_DEPENDENCY_ERROR
  * INCOMPATIBILITY_ATTRIBUTES_ERROR
  * REQUIRED_ELEMENT_PARENT_ERROR
+ * REQUIRED_ATTRIBUTE_ERROR
  * INVALID_ELEMENT_CHILD_ERROR
  * COMPONENT_MISSING_ATTRIBUTE_ERROR
  * FILE_NOT_FOUND_ERROR
@@ -386,7 +387,7 @@ function validateRequiredAttributes(node, component, errors) {
     if (!(attr in node.attribs)) {
       errors.push({
         type: 'COMPONENT_MISSING_ATTRIBUTE_ERROR',
-        message: `<${node.name}> must include required attribute <${attr}>`,
+        message: `<${node.name}> must include required attribute "${attr}"`,
         element: node.name
       });
     };
@@ -399,6 +400,14 @@ function validateRequiredAttributes(node, component, errors) {
 
 function validateAttributes(el, component, errors, warnings) {
   const tag = el.name;
+
+  // ─── SERVER_RENDERED_FATAL ─────────────────────────
+  if (tag === 'zing-grid' && 'server-rendered' in (el.attribs || {})) {
+    console.error('\n❌ Errors');
+    console.error('  - SERVER_RENDERED_ERROR: <zing-grid>: Server-rendered grids contain pre-built HTML and cannot be validated; use only dynamically-generated grids.');
+    process.exit(1); // stop execution immediately
+  }
+
   const attrDefs = new Map(
     (component.attributes ?? []).map(a => [a.name, a])
   );
@@ -481,20 +490,28 @@ function validateDependencies(tag, name, el, def, errors) {
   };
 
   if (def.requiredAttributes?.oneOf) {
-    def.requiredAttributes.oneOf
-      .forEach(group => {
-        const rules = Array.isArray(group) ? group : [group];
-        const satisfied = rules.some(rule => evaluateRule(el, rule));
+    const hasArray = def.requiredAttributes.oneOf.some(el => Array.isArray(el));
+    let rules = def.requiredAttributes.oneOf;
+    let satisfied = null;
 
-        if (!satisfied) {
-          errors.push({
-            type: 'REQUIRED_ATTRIBUTE_ERROR',
-            message: `The "${name}" attribute requires one of the attribute(s) to be enabled: ${rules.join(', ')}`,
-            element: tag,
-            attribute: name
-          });
-        };
+    if (hasArray) {
+      def.requiredAttributes.oneOf
+        .forEach(group => {
+          rules = Array.isArray(group) ? group : [group];
+          satisfied = rules.some(rule => evaluateRule(el, rule));
+        });
+    } else {
+      satisfied = def.requiredAttributes.oneOf.some(rule => evaluateRule(el, rule));
+    };
+
+    if (!satisfied) {
+      errors.push({
+        type: 'REQUIRED_ATTRIBUTE_ERROR',
+        message: `The "${name}" attribute requires one of the attribute(s) to be enabled: ${rules.join(', ')}`,
+        element: tag,
+        attribute: name
       });
+    };
   };
 };
 

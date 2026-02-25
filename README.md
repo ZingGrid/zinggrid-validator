@@ -84,6 +84,7 @@ node validator.mjs file.html \
 | INVALID_ELEMENT_CHILD_ERROR       | Component cannot be a child of this parent     | `<zg-param>` cannot be inside `<zing-grid>`                 |
 | COMPONENT_MISSING_ATTRIBUTE_ERROR | Required attribute missing                       | `<zg-column>` missing `index`                                |
 | FILE_NOT_FOUND_ERROR | File to validate not found                       | N/A                                |
+| SERVER_RENDERED_ERROR | Validator does not work on server-rendered grids                       | `<zing-grid server-rendered>`                                |
 | UNKNOWN_ERROR                     | Any other unclassified error                     | N/A                                                          |
 
 
