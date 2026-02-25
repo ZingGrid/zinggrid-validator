@@ -31,6 +31,10 @@
  * COMPONENT_MISSING_ATTRIBUTE_ERROR
  * FILE_NOT_FOUND_ERROR
  * UNKNOWN_ERROR
+ * 
+ * Validator Warning Types:
+ * INVALID_ATTRIBUTE_VALUE_WARNING
+ * NOT_RECOMMENDED_ATTRIBUTE_WARNING
  *
  * Output:
  * -------
@@ -44,7 +48,7 @@ import fs from 'fs';
 import { parseDocument, DomUtils } from 'htmlparser2';
 import { loadMetadata } from './utils/metadata-loader.mjs';
 
-const { manifest, cms, capabilities } = await loadMetadata();
+const { manifest, cms, capabilities, features } = await loadMetadata();
 
 //
 // ─── CLI ARGUMENTS ──────────────────────────────────────────────────────────────
@@ -286,11 +290,22 @@ function indexComponents() {
           ])
         );
 
+        const featuresMap = Object.fromEntries(
+          features.features[kebabName].map(f => [
+            f.id,
+            {
+              severity: f.severity,
+              notes: f.notes
+            }
+          ])
+        );
+
         decl.attributes = decl.attributes.map(attr => {
           const cap = capabilityMap[attr.name];
-          return cap
-            ? { ...attr, ...cap }
-            : attr;
+          const fea = featuresMap[attr.name];
+          if (cap) attr = { ... attr, ...cap };
+          if (fea) attr = { ... attr, ...fea };
+          return attr;
         });
       };
 
@@ -433,6 +448,7 @@ function validateAttributes(el, component, errors, warnings) {
     validatePresenceAttribute(tag, name, value, def, errors);
     validateDependencies(tag, name, el, def, errors);
     validateIncompatibilities(tag, name, el, def, errors);
+    validateSeverityWarning(tag, name, def, warnings);
   };
 };
 
@@ -528,6 +544,17 @@ function validateIncompatibilities(tag, name, el, def, errors) {
     element: tag,
     attribute: name
   });
+};
+
+function validateSeverityWarning(tag, name, def, warnings) {
+  if (def.severity === 'warning') {
+    warnings.push({
+      type: 'NOT_RECOMMENDED_ATTRIBUTE_WARNING',
+      message: `<${tag}>: "${name}" is not recommended. ${def.notes || ''}`.trim(),
+      element: tag,
+      attribute: name
+    });
+  }
 };
 
 //

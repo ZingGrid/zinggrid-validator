@@ -98,14 +98,6 @@ describe('INVALID_ATTRIBUTE_ERROR', () => {
     assert.match(result.stdout, /No CEM issues/);
   });
 
-  test('ZingGrid: Invalid attribute value (theme="custom") should pass with --no-warning flag', async () => {
-    const file = path.join(fixturesDir, 'zing-grid--theme-custom--warning.html');
-    const result = await runValidator(file, ['--no-warnings']);
-
-    assert.strictEqual(result.exitCode, 0);
-    assertErrorCount(result.stderr, 0);
-  });
-
   test('ZingGrid: Invalid attribute (layout-mode) should error', async () => {
     const file = path.join(fixturesDir, 'zing-grid--unknown-layout-mode--error.html');
     const result = await runValidator(file);
@@ -227,12 +219,38 @@ describe('INVALID_ATTRIBUTE_VALUE_ERROR', () => {
 });
 
 describe('INVALID_ATTRIBUTE_VALUE_WARNING', () => {
+  test('ZingGrid: Invalid attribute value (theme="custom") should pass with --no-warning flag', async () => {
+    const file = path.join(fixturesDir, 'zing-grid--theme-custom--warning.html');
+    const result = await runValidator(file, ['--no-warnings']);
+
+    assert.strictEqual(result.exitCode, 0);
+    assertErrorCount(result.stderr, 0);
+  });
+
   test('ZingGrid: Invalid theme attribute value should warn', async () => {
     const file = path.join(fixturesDir, 'zing-grid--theme-custom--warning.html');
     const result = await runValidator(file);
 
     assert.strictEqual(result.exitCode, 0);
     assert.match(result.stderr, /INVALID_ATTRIBUTE_VALUE_WARNING: <zing-grid>: "customTheme" is not a predefined value for "theme" \(allowed: "android" \| "black" \| "default" \| "dark" \| "ios" \| string\)/);
+    assertErrorCount(result.stderr, 1);
+  });
+});
+
+describe.only('NOT_RECOMMENDED_ATTRIBUTE_WARNING', () => {
+  test('ZingGrid: Not recommended columns attribute not warn with flags', async () => {
+    const file = path.join(fixturesDir, 'zing-grid--columns--warning.html');
+    const result = await runValidator(file, ['--no-warnings']);
+
+    assert.strictEqual(result.exitCode, 0);
+    assertErrorCount(result.stderr, 0);
+  });
+  test('ZingGrid: Not recommended columns attribute should warn', async () => {
+    const file = path.join(fixturesDir, 'zing-grid--columns--warning.html');
+    const result = await runValidator(file);
+
+    assert.strictEqual(result.exitCode, 0);
+    assert.match(result.stderr, /NOT_RECOMMENDED_ATTRIBUTE_WARNING: <zing-grid>: "columns" is not recommended. Recommended to features on `<zg-column>` instead.\nColumns are set with `ZGColumn\[index\]` based on dataset./);
     assertErrorCount(result.stderr, 1);
   });
 });

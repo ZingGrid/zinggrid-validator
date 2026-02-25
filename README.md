@@ -88,6 +88,12 @@ node validator.mjs file.html \
 | UNKNOWN_ERROR                     | Any other unclassified error                     | N/A                                                          |
 
 
+## Validator Warning Types
+| Warning Type                       | Description                                      | Example                                                      |
+|----------------------------------|--------------------------------------------------|--------------------------------------------------------------|
+| INVALID_ATTRIBUTE_VALUE_WARNING          | String value is not a predefined enum value | `<zing-grid theme="customTheme"` → Theme accepts built-in themes or a custom one, just make sure it is intentional    |
+| NOT_RECOMMENDED_ATTRIBUTE_WARNING           | Attribute not recommended to be used      | `<zing-grid columns='[...]'>` not recommended, should set columns with `<zg-column>` |
+
 ---
 
 ## Output
