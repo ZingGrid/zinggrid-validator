@@ -27,11 +27,7 @@ npm install
 
 ---
 
-## Usage
-```
-node validator.mjs <file.html> [flags]
-```
-or
+## Usage (NPM Script)
 ```
 npm run validate -- <file.html> [flags]
 ```
@@ -41,30 +37,58 @@ npm run validate -- <file.html> [flags]
   - 0 — no errors found
   - 1 — errors detected
 
+## Usage (CLI)
+```
+npx zinggrid-validate <file.html> [flags]
+```
+
+## Usage (Function)
+```js
+import { validateFile } from './validator.mjs';
+
+// Without flags
+let result1 = await validateFile('grid.html');
+
+// With flags
+let result2 = await validateFile('grid.html', [
+  '--allow-common-attributes',
+  '--no-warnings'
+]);
+```
+
+The function returns:
+```
+{
+  success: boolean,
+  errors: {type, message, element, attribute}[],
+  warnings: {type, message, element, attribute}[],
+}
+```
+
 ## Flags
 Skip invalid attribute checking entirely
 ```
-node validator.mjs file.html --skip-invalid-attributes
+npm run validate -- file.html --skip-invalid-attributes
 ```
 
 Only output errors (no warnings)
 ```
-node validator.mjs file.html --no-warnings
+npm run validate -- file.html --no-warnings
 ```
 
 Allow HTML attributes: id, class, style, title, hidden, role, tabindex
 ```
-node validator.mjs file.html --allow-common-attributes
+npm run validate -- file.html --allow-common-attributes
 ```
 
 Allow specific attributes
 ```
-node validator.mjs file.html --allow-attributes=data-test,aria-label,foo
+npm run validate -- file.html --allow-attributes=data-test,aria-label,foo
 ```
 
 Combine flags
 ```
-node validator.mjs file.html \
+npm run validate -- file.html \
   --allow-common-attributes \
   --allow-attributes=data-test \
   --no-warnings

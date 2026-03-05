@@ -1,13 +1,19 @@
 {
   "name": "zinggrid-validator",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "A validator for ZingGrid HTML files",
-  "main": "index.js",
+  "main": "./validator/validator.mjs",
   "scripts": {
-    "validate": "node validator.mjs",
-    "validate:debug": "ZG_METADATA_MODE=debug node validator.mjs",
+    "validate": "node ./validator/validator.mjs",
+    "validate:debug": "ZG_METADATA_MODE=debug node ./validator/validator.mjs",
     "test": "node --test",
     "test:debug": "cross-env ZG_METADATA_MODE=debug node --test"
+  },
+   "exports": {
+    ".": "./validator/validator.mjs"
+  },
+   "bin": {
+    "zinggrid-validator": "./validator/cli.mjs"
   },
   "keywords": [
     "zinggrid",

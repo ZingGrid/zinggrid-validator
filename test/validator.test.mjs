@@ -7,7 +7,7 @@ import { fileURLToPath } from 'url';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const validatorPath = path.resolve(__dirname, '../validator.mjs');
+const validatorPath = path.resolve(__dirname, '../validator/validator.mjs');
 const fixturesDir = path.resolve(__dirname, './fixtures');
 
 async function runValidator(file, flags = []) {
