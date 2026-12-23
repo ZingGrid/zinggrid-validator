@@ -23,7 +23,7 @@
   ],
   "author": "ZingSoft",
   "dependencies": {
-    "htmlparser2": "^10.1.0",
+    "htmlparser2": "^12.0.0",
     "zinggrid-cem": "^1.0.0",
     "zinggrid-metadata": "^1.0.2"
   },
